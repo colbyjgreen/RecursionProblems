@@ -7,11 +7,11 @@
 #include <vector>
 
 class NQueens {
-    std::vector<int> x;
+    std::vector<int> board;
 public:
     NQueens(int Queens);
     bool Place(int k, int i);
-    void solveNQueens(int k);
+    void solveNQueens(int totalQueens);
 };
 
 

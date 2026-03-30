@@ -5,35 +5,41 @@
 #include "NQueens.h"
 
 #include <iostream>
+/*
+ * The N-Queen is the problem of placing N chess queens on an N×N chessboard
+ * so that no two queens attack each other.
+ * A queen is can attach any chess piece that share the same row, column, or diagonal.
+ */
 
 NQueens::NQueens(int Queens) {
-    x.resize(Queens);
+    board.resize(Queens);
 }
 
-bool NQueens::Place(int k, int i) {
-    for (int j = 0; j < k; j++) {
-        if (x[j] == i || std::abs(x[j] - i) == std::abs(j - k)) {
-            return false;
-        }
-    }
-    return true;
-}
+void NQueens::solveNQueens(int totalQueens) {
 
-void NQueens::solveNQueens(int k) {
-    for (int i = 0; i < x.size(); i++) {
-        if (Place(k, i)) {
-            x[k] = i;
+    for (int boardPos = 0; boardPos < board.size(); boardPos++) {
+        if (Place(totalQueens, boardPos)) {
+            board[totalQueens] = boardPos;
 
-            if (k == x.size() - 1) {
-                for (int j : x) {
-                    std::cout << j << " ";
+            if (totalQueens == board.size() - 1) {
+                for (int PlacedQueen : board) {
+                    std::cout << PlacedQueen << " ";
                 }
                 std::cout << '\n';
             }
 
             else {
-                solveNQueens(k + 1);
+                solveNQueens(totalQueens + 1);
             }
         }
     }
+}
+
+bool NQueens::Place(int currentQueen, int currentPosition) {
+    for (int previousQueen = 0; previousQueen < currentQueen; previousQueen++) {
+        if (board[previousQueen] == currentPosition || std::abs(board[previousQueen] - currentPosition) == std::abs(previousQueen - currentQueen)) {
+            return false;
+        }
+    }
+    return true;
 }
